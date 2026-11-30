@@ -7,9 +7,14 @@ from hotglue_singer_sdk import typing as th
 from hotglue_singer_sdk.sinks import Sink
 from hotglue_singer_sdk.helpers.capabilities import AlertingLevel
 
-from target_hubspot_v4.batch_sinks import CompaniesFallbackSink, ContactsFallbackSink
+from target_hubspot_v4.batch_sinks import (
+    CompaniesFallbackSink,
+    CommunicationsFallbackSink,
+    ContactsFallbackSink,
+)
 from target_hubspot_v4.sinks import (
     FallbackSink,
+    ListMembershipsSink,
 )
 from target_hubspot_v4.unified import UnifiedSink
 
@@ -53,17 +58,22 @@ class TargetHubspotv4(TargetHotglue):
     BATCH_FALLBACK_SINKS = {
         "contacts": ContactsFallbackSink,
         "companies": CompaniesFallbackSink,
+        "communications": CommunicationsFallbackSink,
     }
 
     BATCH_CONFIG_KEYS = {
         "contacts": "batch_contacts",
         "companies": "batch_companies",
+        "communications": "batch_communications",
     }
 
     def get_sink_class(self, stream_name: str) -> Type[Sink]:
         # Check if unified sinks are enabled
         if self.config.get("unified_api_schema", False):
             return UnifiedSink
+
+        if stream_name == "list_memberships":
+            return ListMembershipsSink
 
         if stream_name in self.BATCH_FALLBACK_SINKS:
             config_key = self.BATCH_CONFIG_KEYS[stream_name]

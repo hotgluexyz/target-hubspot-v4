@@ -36,6 +36,19 @@ environment variable is set either in the terminal context or in the `.env` file
 - [ ] `Developer TODO:` If your target requires special access on the source system, or any special authentication requirements, provide those here.
 
 ## Features
+### Communications and list memberships
+
+The `communications` stream uses the existing batch upsert machinery with
+`hs_unique_id` as its identity. Supply normal CRM `properties` and optional
+`associations`; the existing association follow-ups run after the batch write.
+Set `batch_communications` to `false` to use the single-record fallback instead.
+
+The generic `list_memberships` stream accepts `list_id` and `record_id`, plus an
+optional `externalId` for state mapping. It sends `[record_id]` with PUT to
+`/crm/v3/lists/{list_id}/memberships/add`, reusing the target's request backoff.
+The destination must support membership updates and the token needs
+`crm.lists.write`. List selection and membership verification belong to the caller.
+
 ### Full API Paths (Advanced Usage)
 
 For any HubSpot API endpoint not covered by standard CRM objects, use the **full API path** (including query parameters) as the stream name.

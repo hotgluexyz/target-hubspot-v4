@@ -3,6 +3,18 @@
 from target_hubspot_v4.batch_client import HubspotBatchSink
 
 
+class CommunicationsFallbackSink(HubspotBatchSink):
+    """Batched communications upserted by HubSpot's unique activity ID."""
+
+    @property
+    def skip_staging_lookup(self) -> bool:
+        return True
+
+    @property
+    def batch_id_property(self) -> str:
+        return "hs_unique_id"
+
+
 class ContactsFallbackSink(HubspotBatchSink):
     """Batched fallback sink for HubSpot contacts."""
 

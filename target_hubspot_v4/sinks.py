@@ -105,3 +105,22 @@ class FallbackSink(HubspotSink):
             
             response = request_push(self._target._config, associations_url, payload=types, method="PUT")
             self.validate_response(response)
+
+
+class ListMembershipsSink(FallbackSink):
+    """Add a record to a HubSpot list using the existing request backoff."""
+
+    def preprocess_record(self, record: dict, context: dict):
+        return record
+
+    def upsert_record(self, record: dict, context: dict):
+        list_id = record["list_id"]
+        record_id = record["record_id"]
+        response = request_push(
+            self._target._config,
+            f"https://api.hubapi.com/crm/v3/lists/{list_id}/memberships/add",
+            payload=[record_id],
+            method="PUT",
+        )
+        self.validate_response(response)
+        return f"{list_id}:{record_id}", True, {}
