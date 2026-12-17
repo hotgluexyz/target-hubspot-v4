@@ -2,7 +2,7 @@
 import ast
 import copy
 import json
-from importlib.metadata import version
+from importlib.metadata import distribution, version
 from urllib.parse import urlsplit
 
 import requests
@@ -34,6 +34,7 @@ class QAHubspotTarget(TargetHubspotv4):
 
         requests.Session.send = observe
         self.logger.info('SDK_QA_VERSION %s', version('hotglue-singer-sdk'))
+        self.logger.info('SDK_QA_ORIGIN %s', distribution('hotglue-singer-sdk').read_text('direct_url.json'))
         messages = [json.loads(line) for line in file_input if line.strip()]
         schemas = [m for m in messages if m['type'] == 'SCHEMA']
         records = [m for m in messages if m['type'] == 'RECORD']
