@@ -12,7 +12,7 @@ license = "Apache 2.0"
 [tool.poetry.dependencies]
 python = "<3.11,>=3.7.1"
 requests = "^2.25.1"
-hotglue-singer-sdk = {git = "https://github.com/hotgluexyz/HotglueSingerSDK.git", rev = "40f27e6975d64d59bfec1db8e19b2bf1534d7971"}
+hotglue-singer-sdk = {git = "https://github.com/hotgluexyz/HotglueSingerSDK.git", rev = "9b1a4e6b09966bed8633fc09ce4ecc463b539c2f"}
 hotglue-etl-exceptions = "0.1.0"
 
 [tool.poetry.dev-dependencies]
