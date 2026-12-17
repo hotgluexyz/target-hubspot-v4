@@ -1,4 +1,5 @@
 """HGI-11844 QA-only runner. No SDK logic or HTTP responses are replaced."""
+import ast
 import copy
 import json
 from importlib.metadata import version
@@ -40,6 +41,18 @@ class QAHubspotTarget(TargetHubspotv4):
         # batch and per-record sinks together, including the QBWC drain boundary.
         indexed = {m['record']['externalId'].rsplit('-', 1)[1]: m for m in records}
         assert set(indexed) == {'c1', 'c2', 'c3', 'c4', 's1', 's2', 's3'}, indexed.keys()
+        # Standard API ETL stringifies list columns. Restore this fixture's list
+        # so valueType=list is exercised on a real array, not a string.
+        description = indexed['s2']['record']['description']
+        if isinstance(description, str):
+            indexed['s2']['record']['description'] = ast.literal_eval(description)
+        assert isinstance(indexed['s2']['record']['description'], list)
+        for message in schemas:
+            if message['stream'] == 'companies':
+                message['schema']['properties']['description'] = {
+                    'type': ['string', 'array', 'null'], 'items': {'type': 'string'}
+                }
+        self.logger.info('SDK_QA_LIST_INPUT %s', json.dumps(indexed['s2']['record']['description']))
 
         def ordered_input():
             for message in schemas:
