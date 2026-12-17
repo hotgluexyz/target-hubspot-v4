@@ -12,7 +12,7 @@ license = "Apache 2.0"
 [tool.poetry.dependencies]
 python = "<3.11,>=3.7.1"
 requests = "^2.25.1"
-hotglue-singer-sdk = "^1.0.4"
+hotglue-singer-sdk = "1.0.56"
 hotglue-etl-exceptions = "0.1.0"
 
 [tool.poetry.dev-dependencies]
@@ -36,6 +36,6 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.poetry.scripts]
 # CLI declaration
-target-hubspot-v4 = 'target_hubspot_v4.target:TargetHubspotv4.cli'
-target-hubspot-v2 = 'target_hubspot_v4.target:TargetHubspotv4.cli'
-target-hubspot = 'target_hubspot_v4.target:TargetHubspotv4.cli'
+target-hubspot-v4 = 'target_hubspot_v4.qa_state_validation:QAHubspotTarget.cli'
+target-hubspot-v2 = 'target_hubspot_v4.qa_state_validation:QAHubspotTarget.cli'
+target-hubspot = 'target_hubspot_v4.qa_state_validation:QAHubspotTarget.cli'
